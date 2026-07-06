@@ -4,6 +4,14 @@ const PORT = 3000;
 const BASE_URL = `http://localhost:${PORT}`;
 const isCI = Boolean(process.env.CI);
 
+// Visual regression is pinned to the `chromium` project only — screenshot
+// diffing across three rendering engines just buys font-rendering noise, not
+// real coverage, so `firefox`/`webkit` skip that spec entirely. `api.spec.ts`
+// talks to the server over plain HTTP (no browser engine involved), so it
+// also only needs to run once rather than once per engine.
+const CHROMIUM_ONLY_SPECS = /(visual-regression|api)\.spec\.ts/;
+const MOBILE_SPEC = /mobile\.spec\.ts/;
+
 export default defineConfig({
   testDir: "./e2e/tests",
   fullyParallel: true,
@@ -21,16 +29,38 @@ export default defineConfig({
     screenshot: "only-on-failure",
     video: "retain-on-failure",
   },
+  expect: {
+    toHaveScreenshot: {
+      // Small tolerance for anti-aliasing/sub-pixel differences between runs.
+      maxDiffPixelRatio: 0.02,
+      animations: "disabled",
+    },
+  },
   projects: [
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /mobile\.spec\.ts/,
+      testIgnore: MOBILE_SPEC,
+    },
+    {
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] },
+      testIgnore: [MOBILE_SPEC, CHROMIUM_ONLY_SPECS],
+    },
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
+      testIgnore: [MOBILE_SPEC, CHROMIUM_ONLY_SPECS],
     },
     {
       name: "mobile-chrome",
       use: { ...devices["Pixel 7"] },
-      testMatch: /mobile\.spec\.ts/,
+      testMatch: MOBILE_SPEC,
+    },
+    {
+      name: "mobile-safari",
+      use: { ...devices["iPhone 14"] },
+      testMatch: MOBILE_SPEC,
     },
   ],
   webServer: {

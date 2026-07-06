@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AUTH_COOKIE_NAME, AUTH_STORAGE_KEY, DEMO_CREDENTIALS } from "@/lib/constants";
 import { clearSessionCookie, setSessionCookie } from "@/lib/cookies";
@@ -33,7 +32,6 @@ function deriveNameFromEmail(email: string): string {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isInitialized, setIsInitialized] = useState(false);
-  const router = useRouter();
 
   useEffect(() => {
     const storedUser = readStorage<AuthUser | null>(AUTH_STORAGE_KEY, null);
@@ -67,8 +65,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     removeStorage(AUTH_STORAGE_KEY);
     clearSessionCookie(AUTH_COOKIE_NAME);
     setUser(null);
-    router.push("/login");
-  }, [router]);
+    // A full navigation (not router.replace) so the browser back button can't
+    // resurrect a protected page from Next's client-side router cache — that
+    // cache lives in the JS heap, so only a real page reload discards it.
+    window.location.replace("/login");
+  }, []);
 
   const value = useMemo(
     () => ({ user, isInitialized, login, logout }),

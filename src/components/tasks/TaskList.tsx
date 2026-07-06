@@ -53,7 +53,7 @@ export function TaskList({ tasks, onEdit, onDelete }: TaskListProps) {
                 {task.description}
               </p>
             )}
-            <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Due {formatDueDate(task.dueDate)}
             </p>
           </div>

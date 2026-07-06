@@ -25,10 +25,13 @@ export default function TasksPage() {
     const query = searchQuery.trim().toLowerCase();
 
     return tasks.filter((task) => {
+      // Task data can come from localStorage, which may hold a shape from an
+      // older version of the app (or be hand-edited) — guard against a
+      // missing description rather than throwing mid-render.
       const matchesQuery =
         query.length === 0 ||
         task.title.toLowerCase().includes(query) ||
-        task.description.toLowerCase().includes(query);
+        (task.description ?? "").toLowerCase().includes(query);
       const matchesStatus = statusFilter === "all" || task.status === statusFilter;
       return matchesQuery && matchesStatus;
     });
