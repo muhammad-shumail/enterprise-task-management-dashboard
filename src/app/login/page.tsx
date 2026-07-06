@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
-      <div className="absolute right-4 top-4">
+      <div className="absolute top-4 right-4">
         <ThemeToggle />
       </div>
 
@@ -19,7 +19,9 @@ export default function LoginPage() {
             T
           </div>
           <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Welcome back</h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Sign in to manage your tasks.</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Sign in to manage your tasks.
+          </p>
         </div>
 
         <LoginForm />

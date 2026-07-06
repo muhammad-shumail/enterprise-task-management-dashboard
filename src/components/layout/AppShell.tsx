@@ -9,7 +9,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex h-dvh overflow-hidden bg-slate-50 dark:bg-slate-950">
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 dark:border-slate-800 lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-slate-200 lg:block dark:border-slate-800">
         <Sidebar />
       </aside>
 
@@ -20,7 +20,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             data-testid="mobile-nav-overlay"
             onClick={() => setIsMobileNavOpen(false)}
           />
-          <div className="relative z-10 h-full w-64 bg-white shadow-xl dark:bg-slate-900" data-testid="mobile-nav">
+          <div
+            className="relative z-10 h-full w-64 bg-white shadow-xl dark:bg-slate-900"
+            data-testid="mobile-nav"
+          >
             <Sidebar onNavigate={() => setIsMobileNavOpen(false)} />
           </div>
         </div>

@@ -19,7 +19,8 @@ export default function DashboardPage() {
     const inProgress = tasks.filter((task) => task.status === "in-progress").length;
     const done = tasks.filter((task) => task.status === "done").length;
     const overdue = tasks.filter(
-      (task) => task.status !== "done" && task.dueDate !== null && new Date(task.dueDate).getTime() < now,
+      (task) =>
+        task.status !== "done" && task.dueDate !== null && new Date(task.dueDate).getTime() < now,
     ).length;
 
     return { total: tasks.length, todo, inProgress, done, overdue };
@@ -51,14 +52,21 @@ export default function DashboardPage() {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
             <StatCard label="Total tasks" value={stats.total} testId="stat-total" />
             <StatCard label="To Do" value={stats.todo} testId="stat-todo" />
-            <StatCard label="In Progress" value={stats.inProgress} accent="blue" testId="stat-in-progress" />
+            <StatCard
+              label="In Progress"
+              value={stats.inProgress}
+              accent="blue"
+              testId="stat-in-progress"
+            />
             <StatCard label="Done" value={stats.done} accent="green" testId="stat-done" />
             <StatCard label="Overdue" value={stats.overdue} accent="red" testId="stat-overdue" />
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Recent activity</h2>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                Recent activity
+              </h2>
               <Link
                 href="/tasks"
                 data-testid="view-all-tasks-link"
@@ -69,7 +77,10 @@ export default function DashboardPage() {
             </div>
 
             {recentTasks.length === 0 ? (
-              <EmptyState title="No tasks yet" description="Create your first task to see it here." />
+              <EmptyState
+                title="No tasks yet"
+                description="Create your first task to see it here."
+              />
             ) : (
               <ul className="flex flex-col divide-y divide-slate-100 dark:divide-slate-700">
                 {recentTasks.map((task) => (

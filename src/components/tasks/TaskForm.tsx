@@ -42,7 +42,12 @@ export function TaskForm({ initialValues, onSubmit, onCancel, submitLabel }: Tas
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate data-testid="task-form" className="flex flex-col gap-4">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      data-testid="task-form"
+      className="flex flex-col gap-4"
+    >
       <InputField
         id="task-title"
         label="Title"
@@ -84,7 +89,10 @@ export function TaskForm({ initialValues, onSubmit, onCancel, submitLabel }: Tas
           label="Priority"
           value={values.priority}
           onChange={(event) =>
-            setValues((prev) => ({ ...prev, priority: event.target.value as TaskInput["priority"] }))
+            setValues((prev) => ({
+              ...prev,
+              priority: event.target.value as TaskInput["priority"],
+            }))
           }
           data-testid="task-priority-select"
         >

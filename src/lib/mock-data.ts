@@ -33,7 +33,8 @@ export function createSeedTasks(): Task[] {
     {
       id: "seed-3",
       title: "Implement authentication flow",
-      description: "Build the mock login screen and protect internal routes from unauthenticated access.",
+      description:
+        "Build the mock login screen and protect internal routes from unauthenticated access.",
       status: "in-progress",
       priority: "high",
       dueDate: daysFromNow(2),

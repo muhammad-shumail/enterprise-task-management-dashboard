@@ -11,7 +11,11 @@ interface TaskListProps {
 
 function formatDueDate(dueDate: string | null): string {
   if (!dueDate) return "No due date";
-  return new Date(dueDate).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  return new Date(dueDate).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
 export function TaskList({ tasks, onEdit, onDelete }: TaskListProps) {
@@ -31,20 +35,27 @@ export function TaskList({ tasks, onEdit, onDelete }: TaskListProps) {
           key={task.id}
           data-testid="task-item"
           data-task-title={task.title}
-          className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800"
         >
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="truncate font-medium text-slate-900 dark:text-slate-100" data-testid="task-title">
+              <h3
+                className="truncate font-medium text-slate-900 dark:text-slate-100"
+                data-testid="task-title"
+              >
                 {task.title}
               </h3>
               <StatusBadge status={task.status} />
               <PriorityBadge priority={task.priority} />
             </div>
             {task.description && (
-              <p className="mt-1 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{task.description}</p>
+              <p className="mt-1 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">
+                {task.description}
+              </p>
             )}
-            <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Due {formatDueDate(task.dueDate)}</p>
+            <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+              Due {formatDueDate(task.dueDate)}
+            </p>
           </div>
 
           <div className="flex shrink-0 gap-2">

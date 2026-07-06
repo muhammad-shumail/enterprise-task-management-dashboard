@@ -1,4 +1,9 @@
-import { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes, forwardRef } from "react";
+import {
+  InputHTMLAttributes,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+  forwardRef,
+} from "react";
 import { cn } from "@/lib/cn";
 
 const FIELD_CLASSES =
@@ -43,7 +48,11 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
           id={id}
           required={required}
           aria-invalid={Boolean(error)}
-          className={cn(FIELD_CLASSES, error && "border-red-500 focus:border-red-500 focus:ring-red-500", className)}
+          className={cn(
+            FIELD_CLASSES,
+            error && "border-red-500 focus:border-red-500 focus:ring-red-500",
+            className,
+          )}
           {...props}
         />
       </FieldWrapper>
@@ -66,7 +75,12 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>
           id={id}
           required={required}
           aria-invalid={Boolean(error)}
-          className={cn(FIELD_CLASSES, "min-h-24 resize-y", error && "border-red-500 focus:border-red-500 focus:ring-red-500", className)}
+          className={cn(
+            FIELD_CLASSES,
+            "min-h-24 resize-y",
+            error && "border-red-500 focus:border-red-500 focus:ring-red-500",
+            className,
+          )}
           {...props}
         />
       </FieldWrapper>
@@ -89,7 +103,11 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
           id={id}
           required={required}
           aria-invalid={Boolean(error)}
-          className={cn(FIELD_CLASSES, error && "border-red-500 focus:border-red-500 focus:ring-red-500", className)}
+          className={cn(
+            FIELD_CLASSES,
+            error && "border-red-500 focus:border-red-500 focus:ring-red-500",
+            className,
+          )}
           {...props}
         >
           {children}

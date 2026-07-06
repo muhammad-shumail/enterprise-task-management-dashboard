@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { TASKS_STORAGE_KEY } from "@/lib/constants";
 import { createSeedTasks } from "@/lib/mock-data";
 import { readStorage, writeStorage } from "@/lib/storage";
@@ -46,7 +46,7 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     }
   }, [tasks, isLoaded]);
 
-  const addTask = (input: TaskInput): Task => {
+  const addTask = useCallback((input: TaskInput): Task => {
     const now = new Date().toISOString();
     const task: Task = {
       id: createId(),
@@ -56,27 +56,25 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     };
     setTasks((prev) => [task, ...prev]);
     return task;
-  };
+  }, []);
 
-  const updateTask = (id: string, input: TaskInput) => {
+  const updateTask = useCallback((id: string, input: TaskInput) => {
     setTasks((prev) =>
       prev.map((task) =>
-        task.id === id
-          ? { ...task, ...input, updatedAt: new Date().toISOString() }
-          : task,
+        task.id === id ? { ...task, ...input, updatedAt: new Date().toISOString() } : task,
       ),
     );
-  };
+  }, []);
 
-  const deleteTask = (id: string) => {
+  const deleteTask = useCallback((id: string) => {
     setTasks((prev) => prev.filter((task) => task.id !== id));
-  };
+  }, []);
 
-  const getTaskById = (id: string) => tasks.find((task) => task.id === id);
+  const getTaskById = useCallback((id: string) => tasks.find((task) => task.id === id), [tasks]);
 
   const value = useMemo(
     () => ({ tasks, isLoaded, addTask, updateTask, deleteTask, getTaskById }),
-    [tasks, isLoaded],
+    [tasks, isLoaded, addTask, updateTask, deleteTask, getTaskById],
   );
 
   return <TaskContext.Provider value={value}>{children}</TaskContext.Provider>;

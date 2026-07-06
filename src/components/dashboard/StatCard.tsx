@@ -16,12 +16,11 @@ const ACCENT_CLASSES: Record<NonNullable<StatCardProps["accent"]>, string> = {
 
 export function StatCard({ label, value, accent = "slate", testId }: StatCardProps) {
   return (
-    <div
-      data-testid={testId}
-      className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800"
-    >
+    <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
       <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</p>
-      <p className={cn("mt-2 text-3xl font-semibold", ACCENT_CLASSES[accent])}>{value}</p>
+      <p data-testid={testId} className={cn("mt-2 text-3xl font-semibold", ACCENT_CLASSES[accent])}>
+        {value}
+      </p>
     </div>
   );
 }

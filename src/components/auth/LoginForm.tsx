@@ -46,7 +46,12 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate data-testid="login-form" className="flex flex-col gap-4">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      data-testid="login-form"
+      className="flex flex-col gap-4"
+    >
       <InputField
         id="email"
         name="email"
@@ -73,7 +78,11 @@ export function LoginForm() {
       />
 
       {formError && (
-        <p role="alert" data-testid="login-error" className="text-sm text-red-600 dark:text-red-400">
+        <p
+          role="alert"
+          data-testid="login-error"
+          className="text-sm text-red-600 dark:text-red-400"
+        >
           {formError}
         </p>
       )}

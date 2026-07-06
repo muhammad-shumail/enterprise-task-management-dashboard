@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AUTH_COOKIE_NAME, AUTH_STORAGE_KEY, DEMO_CREDENTIALS } from "@/lib/constants";
 import { clearSessionCookie, setSessionCookie } from "@/lib/cookies";
 import { readStorage, removeStorage, writeStorage } from "@/lib/storage";
@@ -41,10 +41,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsInitialized(true);
   }, []);
 
-  const login = async (email: string, password: string): Promise<LoginResult> => {
+  const login = useCallback(async (email: string, password: string): Promise<LoginResult> => {
     await new Promise((resolve) => setTimeout(resolve, 350));
 
-    if (email.trim().toLowerCase() !== DEMO_CREDENTIALS.email || password !== DEMO_CREDENTIALS.password) {
+    if (
+      email.trim().toLowerCase() !== DEMO_CREDENTIALS.email ||
+      password !== DEMO_CREDENTIALS.password
+    ) {
       return { success: false, error: "Invalid email or password." };
     }
 
@@ -58,18 +61,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(authUser);
 
     return { success: true };
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     removeStorage(AUTH_STORAGE_KEY);
     clearSessionCookie(AUTH_COOKIE_NAME);
     setUser(null);
     router.push("/login");
-  };
+  }, [router]);
 
   const value = useMemo(
     () => ({ user, isInitialized, login, logout }),
-    [user, isInitialized],
+    [user, isInitialized, login, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
